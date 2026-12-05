@@ -68,7 +68,10 @@
 </head>
 <body>
 <div class="wrap">
-  <h2 style="color:#E8C87E;">🛠 จัดการทีม</h2>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+    <h2 style="color:#E8C87E;">🛠 จัดการทีม</h2>
+    <a href="{% url 'admin_logout' %}" onclick="return confirm('ออกจากระบบแอดมิน?')" style="background:transparent; color:#FF8A8A; border:1px solid rgba(255,138,138,.5); padding:5px 12px; border-radius:999px; font-size:11px; font-weight:600; text-decoration:none; white-space:nowrap;">⎋ ออกจากระบบ</a>
+  </div>
 
   <div class="stats">
     <div class="stat"><b>{{ stats.total }}</b><span>ทั้งหมด</span></div>

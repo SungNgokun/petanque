@@ -1,3 +1,5 @@
 from django.contrib import admin
 
-# Register your models here.
+admin.site.site_header = "สำหรับแอดมิน"
+admin.site.site_title = "สำหรับแอดมิน"
+admin.site.index_title = "จัดการทีมแข่งขัน Petanque"

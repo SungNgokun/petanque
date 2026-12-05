@@ -4,6 +4,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q, Count
 from apps.registrations.models import Registration
 from apps.admin_panel.models import Announcement
+from django.contrib.auth import logout
 
 @staff_member_required
 def admin_manage(request):
@@ -122,3 +123,11 @@ def admin_bulk_action(request):
                     t.payment.verified_at = timezone.now()
                     t.payment.save()
     return redirect('admin_manage')
+
+
+
+
+@staff_member_required
+def admin_logout(request):
+    logout(request)
+    return redirect('bracket')  # เปลี่ยนเป็น URL ของหน้าหลักของคุณ

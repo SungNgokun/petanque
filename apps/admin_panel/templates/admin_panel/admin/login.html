@@ -1,0 +1,17 @@
+{% extends "admin/login.html" %}
+{% load i18n %}
+
+{% block branding %}
+<h1 id="site-name" style="color:#E8C87E; font-size:20px; font-weight:700; letter-spacing:.5px;">
+  🛠 สำหรับแอดมิน
+</h1>
+<p style="color:#A8B8A8; font-size:13px; margin:4px 0 0;">Petanque Championship • เข้าสู่ระบบจัดการทีม</p>
+{% endblock %}
+
+{% block content %}
+<p style="background:#131F15; border:1px solid #2A3A2A; border-radius:10px; padding:12px; color:#F5F0E6; font-size:13px; line-height:1.6; text-align:center; margin-bottom:16px;">
+  หน้านี้ <b style="color:#E8C87E;">สำหรับแอดมินเท่านั้น</b><br>
+  <span style="color:#A8B8A8;">กรุณาเข้าสู่ระบบเพื่อจัดการทีมแข่งขัน</span>
+</p>
+{{ block.super }}
+{% endblock %}
