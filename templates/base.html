@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}PETANQUE TOURNAMENT{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">★ PETANQUE TOURNAMENT 2026</div>
+  <div class="nav">
+    <a href="/">หน้าแรก</a>
+    <a href="/bracket/">ตารางแข่ง</a>
+    <a href="#">สมัครทีม</a>
+    <a href="#">ติดต่อ</a>
+  </div>
+</div>
+{% block content %}{% endblock %}
+<div class="footer">จัดโดย อบต. / สมาคมเปตอง • โทร 08x-xxx-xxxx • LINE: @petanque • แผนที่สนาม</div>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

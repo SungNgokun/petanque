@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมัครสำเร็จ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/bracket.css' %}">
+</head>
+<body>
+<div class="container text-center" style="max-width:560px; margin:60px auto; background:#131F15; border:1px solid #2A3A2A; border-radius:16px; padding:32px">
+  <div style="font-size:56px">✅</div>
+  <h2 style="color:#E8C87E">สมัครสำเร็จ!</h2>
+  {% if registration %}
+  <p style="color:#A8B8A8">ทีม <b style="color:#fff">{{ registration.team_name }}</b><br>
+  เบอร์ติดต่อ: {{ registration.phone }}<br>
+  สถานะตอนนี้: <b style="color:#C9A86A">รอแอดมินยืนยันสิทธิ์</b></p>
+  {% endif %}
+  <p style="font-size:13px; color:#8A9A8A">แอดมินจะตรวจสอบ<br>"สถานะจะเปลี่ยนเป็น 'ส่งสลิปชำระเงิน' หลังจากได้รับการอนุมัติแล้ว"</p>
+  <a href="/" class="btn btn-warning w-100" style="background:#C9A86A; color:#070B07; font-weight:700; border:none; border-radius:999px; padding:12px">กลับหน้าแรก</a>
+</div>
+</body>
+</html>

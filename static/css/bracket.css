@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    /* เปลี่ยนจากเทาอ่อน -> เขียวดำแบบในรูป */
+    background: #070B07;
+    color: #F5F0E6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #070B07;
+    padding: 18px 0;
+    border-bottom: 1px solid #1E2A1E;
+}
+.navbar-brand {
+    letter-spacing: 1px;
+    color: #fff;
+}
+.navbar-brand span {
+    color: #C9A86A;
+}
+.nav-label {
+    color: #8A9A8A;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* HEADER */
+.page-header {
+    /* จากกรมท่า -> เขียวดำไล่เฉดแบบในรูป */
+    background: radial-gradient(900px 400px at 50% 0%, #1A2E1A, #070B07 70%);
+    color: white;
+    padding: 55px 15px 65px;
+}
+.trophy-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+.sub-title {
+    color: #C9A86A;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+.page-header h1 {
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #F5F0E6;
+}
+.description {
+    color: #A8B8A8;
+}
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(201,168,106,.35);
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-top: 12px;
+    color: #E8DCC0;
+}
+.status-badge span {
+    width: 8px;
+    height: 8px;
+    background: #C9A86A;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #C9A86A;
+}
+
+/* TITLE */
+.bracket-title {
+    text-align: center;
+    margin: 35px 0 10px;
+}
+.bracket-title h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F5F0E6;
+}
+.bracket-title p {
+    color: #8A9A8A;
+    font-size: 13px;
+}
+
+/* BRACKET LAYOUT */
+.bracket-container {
+    padding: 20px 20px 45px;
+}
+.bracket-scroll {
+    overflow-x: auto;
+    padding: 30px 15px 40px;
+}
+.bracket-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 65px;
+    width: 1120px;
+    height: 780px;
+    margin: auto;
+}
+.round {
+    position: relative;
+    z-index: 2;
+    width: 215px;
+    flex-shrink: 0;
+}
+.round h3 {
+    position: absolute;
+    top: -35px;
+    width: 100%;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #C9A86A;
+}
+.matches {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* MATCH CARD - เปลี่ยนจากขาว -> เขียวเข้มแบบในรูป */
+.match {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 74px;
+    background: #131F15;
+    border: 1px solid #2A3A2A;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.4);
+    overflow: hidden;
+}
+.team {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 10px;
+    color: #A8B8A8;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.team + .team {
+    border-top: 1px solid #1E2A1E;
+}
+.team-number {
+    color: #C9A86A;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* SVG LINES - เปลี่ยนจากทองส้ม -> ทองด้านแบบในรูป */
+.bracket-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+}
+.bracket-lines path {
+    fill: none;
+    stroke: #8A7A4A;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.8;
+}
+
+/* CHAMPION - ทองแบบในรูป */
+.champion {
+    position: absolute;
+    top: 440px;
+    width: 100%;
+    padding: 18px 10px;
+    background: #1A2415;
+    border: 1px solid #C9A86A;
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 0 20px rgba(201,168,106,.25);
+}
+.champion span {
+    font-size: 28px;
+}
+.champion strong {
+    color: #E8C87E;
+    letter-spacing: 2px;
+}
+.champion small {
+    color: #8A9A8A;
+}
+
+/* NOTE */
+.bracket-note {
+    max-width: 850px;
+    margin: 20px auto;
+    background: #131F15;
+    padding: 17px;
+    text-align: center;
+    border-radius: 8px;
+    color: #A8B8A8;
+    font-size: 13px;
+    border: 1px solid #2A3A2A;
+}
+.bracket-note span {
+    color: #C9A86A;
+}
+
+/* FOOTER */
+footer {
+    background: #070B07;
+    color: #C9A86A;
+    text-align: center;
+    padding: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-top: 1px solid #1E2A1E;
+}
+footer small {
+    display: block;
+    color: #8A9A8A;
+    font-size: 10px;
+    margin-top: 5px;
+    font-weight: 400;
+}
+
+/* MOBILE: ย่อทั้งตารางเหมือนเดิม */
+@media (max-width: 768px) {
+    .bracket-scroll {
+        overflow: hidden;
+        padding: 20px 10px 10px;
+    }
+    .bracket-wrapper {
+        transform-origin: top left;
+        margin: 0;
+    }
+    .page-header {
+        padding: 40px 12px;
+    }
+    .page-header h1 {
+        font-size: 25px;
+    }
+    .bracket-container {
+        padding: 15px 8px 30px;
+    }
+    .nav-label {
+        font-size: 9px;
+    }
+    .navbar-brand {
+        font-size: 15px;
+    }
+
+}
+
+/* ป้ายวิ่งด้านล่าง */
+.ticker-wrap{
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: stretch;
+  background: #070B07;
+  border-top: 2px solid #C9A86A;
+  height: 42px;
+  overflow: hidden;
+}
+.ticker-label{
+  background: #C9A86A;
+  color: #070B07;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  z-index: 2;
+}
+.ticker-box{
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ticker-text{
+  color: #F5F0E6;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  /* ลบ padding-left: 100% ออก แล้วใช้ 100vw แทน */
+  animation: ticker-scroll 30s linear infinite;
+  will-change: transform;
+}
+@keyframes ticker-scroll{
+  0%{ transform: translateX(100vw); }
+  100%{ transform: translateX(-100%); }
+}
+
+/* กันป้ายบัง Footer */
+body{ padding-bottom: 42px; }
+footer{ margin-bottom: 42px; }
+
+
+
+
+
+
+/* ปุ่มเข้าแอดมิน หน้า Bracket */
+.btn-admin{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #C9A86A;
+  color: #070B07;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: .2s;
+}
+.btn-admin:hover{
+  background: #E8C87E;
+  color: #070B07;
+  transform: translateY(-1px);
+}
+
+
+
+/* ตัวหนังสือช่องกรอก - บาง + จางลงเยอะ */
+.form-label-thin{
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(168, 184, 168, 0.35); /* จาก #a8b8a86c (42%) -> 35% */
+  font-size: 12px; /* 13px -> 12px เล็กลงอีก */
+  font-weight: 300; /* 400 -> 300 บางลง */
+  letter-spacing: .3px;
+}
+
+/* ตัวหนังสือในช่อง input */
+.mb-3 input,
+.mb-3 select,
+.mb-3 textarea{
+  background: #0E1A0E !important;
+  border: 1px solid #2A3A2A !important;
+  color: rgba(216, 216, 216, 0.30) !important; /* จาก 33% -> 30% */
+  font-weight: 300 !important;
+  font-size: 13px !important; /* 14px -> 13px */
+  border-radius: 8px !important;
+  padding: 8px 11px !important; /* 9px -> 8px เตี้ยลงนิด */
+}
+
+/* placeholder จางสุดๆ */
+.mb-3 input::placeholder{
+  color: rgba(110, 126, 110, 0.411) !important; /* จาก 19% -> 20% ยังจางอยู่ */
+  font-weight: 300;
+}
+
+/* ตอนคลิกช่อง - ตัวนี้คือตัวปัญหา แก้แล้ว */
+.mb-3 input:focus{
+  border-color: rgba(201, 168, 106, 0.50) !important; /* ขอบทองก็จางลง */
+  box-shadow: 0 0 0 2px rgba(201,168,106,.08) !important;
+  outline: none;
+  color: rgba(216, 216, 216, 0.55) !important; /* จาก 100% -> 55% ตอนพิมพ์ก็ยังจางอยู่ ไม่เด้งชัดแล้ว */
+}
+
+/* ข้อความ error */
+.mb-3 .errorlist{
+  color: rgba(255, 154, 154, 0.45); /* จาก 40% -> 45% ยังเห็นอยู่ */
+  font-size: 11px; /* 12px -> 11px */
+  font-weight: 300;
+  list-style: none;
+  padding: 0;
+  margin-top: 4px;
+}
+
+
+
+/* 4 หัวข้อ - หม่นสุด ไม่ขาว - ใส่ !important ให้ชนะ Bootstrap */
+.mb-3 .label-thin,
+.mb-3 label.label-thin,
+label.label-thin{
+  display: block !important;
+  margin-bottom: 6px !important;
+  color: rgba(216, 219, 216, 0.788) !important; /* 38% หม่นสุด ไม่ขาวแล้ว */
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: .2px !important;
+}
+
+/* กันเผื่อยังมี label ที่ไม่มี class หลุดมา ให้หม่นตามไปด้วย */
+.mb-3 > label{
+  color: rgba(110, 126, 110, 0.38) !important;
+  font-weight: 400 !important;
+}

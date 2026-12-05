@@ -1,0 +1,179 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ตารางการแข่งขัน | Petanque Championship</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/bracket.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="container d-flex justify-content-between align-items-center" style="flex-wrap:wrap; gap:10px;">
+    <a class="navbar-brand" href="/" style="text-decoration:none;">เปตอง<span> TOURNAMENT</span></a>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span class="nav-label">ตารางการแข่งขัน</span>
+      <!-- ปุ่มเข้าแอดมิน -->
+      <a href="{% url 'admin_manage' %}" class="btn-admin">admin</a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-header text-center">
+    <div class="container">
+        <div class="trophy-icon">🏆</div>
+        <p class="sub-title">งานบวงสรวงพญาวานรประจำปี2569</p>
+
+        <h1>สมาคนเปตองวานร</h1>
+
+        <p class="description">
+            ร่วมเป็นส่วนหนึ่งของการแข่งขัน ชิงชัยอย่างมีน้ำใจนักกีฬา
+        </p>
+
+     <a href="{% url 'register' %}" class="status-badge" style="margin-top:16px; display:inline-block;">สมัครรับตั๋วแข่งขัน</a>
+ 
+    </div>
+</section>
+
+<main class="container-fluid bracket-container">
+
+    <div class="bracket-title">
+        <h2>TOURNAMENT BRACKET</h2>
+        <p>เส้นทางสู่แชมป์การแข่งขัน</p>
+    </div>
+
+    <div class="bracket-scroll">
+
+        <div class="bracket-wrapper">
+
+            <!-- SVG CONNECTOR -->
+            <svg class="bracket-lines"
+                 aria-hidden="true">
+                <g id="connector-lines"></g>
+            </svg>
+
+            <!-- ROUND 1 -->
+            <div class="round round-1" data-round="1">
+                <h3>รอบ 16 ทีม</h3>
+                <div class="matches" id="round-1"></div>
+            </div>
+
+            <!-- ROUND 2 -->
+            <div class="round round-2" data-round="2">
+                <h3>รอบ 8 ทีม</h3>
+                <div class="matches" id="round-2"></div>
+            </div>
+
+            <!-- ROUND 3 -->
+            <div class="round round-3" data-round="3">
+                <h3>รอบรองชนะเลิศ</h3>
+                <div class="matches" id="round-3"></div>
+            </div>
+
+            <!-- FINAL -->
+            <div class="round round-4" data-round="4">
+                <h3>รอบชิงชนะเลิศ</h3>
+                <div class="matches" id="round-4"></div>
+
+                <div class="champion">
+                    <span>🏆</span>
+                    <strong>CHAMPION</strong>
+                    <small>รอประกาศแชมป์</small>
+                </div>
+                
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="bracket-note">
+        <span>✦</span>
+        รายชื่อทีมที่เข้าร่วมการแข่งขัน
+        <span style="color:#E8C87E; font-weight:700;">({{ total_teams }} / 16 ทีม)</span>
+
+        {% if teams %}
+            <ul style="list-style:none; padding:0; margin:16px auto 0; max-width:420px; display:block;">
+                {% for team in teams %}
+                <li class="team-item" style="background:#070B07; border:1px solid #2A3A2A; border-radius:10px; margin-bottom:8px; overflow:hidden;">
+                    <button type="button" class="team-toggle" style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; background:none; border:none; color:#F5F0E6; padding:11px 14px; cursor:pointer; text-align:left; font-family:inherit; font-size:14px;">
+                        <span>{{ forloop.counter }}. {{ team.team_name }}</span>
+                        <span style="display:flex; align-items:center; gap:8px;">
+                            <!-- ใช้ status_thai จาก models.py โดยตรง ไม่ต้อง if แล้ว -->
+                            <span style="color:{{ team.status_color }}; font-size:12px; white-space:nowrap;">• {{ team.status_thai }}</span>
+                            <span class="arrow" style="color:#C9A86A; transition:transform .3s; font-size:11px;">▼</span>
+                        </span>
+                    </button>
+
+                    <div class="team-detail" style="max-height:0; overflow:hidden; transition:max-height .35s ease; background:#131F15; border-top:1px solid transparent;">
+                        <div style="padding:12px 14px; font-size:13px; color:#A8B8A8; text-align:left; line-height:1.9;">
+                            <div></b>1: {{ team.player1 }}</div>
+                            <div></b>2: {{ team.player2 }}</div>
+                            <div></b> {{ team.created_at|date:"d M Y เวลา H:i" }}</div>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p style="margin:12px 0; color:#8A9A8A;">!</p>
+        {% endif %}
+
+        <a href="{% url 'register' %}" class="status-badge" style="margin-top:16px; display:inline-block;">สมัครรับตั๋วแข่งขัน</a>
+    </div>
+
+
+
+{% if announcement %}
+<!-- ป้ายประกาศวิ่งด้านล่าง ติดขอบล่างตลอด -->
+<div class="ticker-wrap">
+  <div class="ticker-box">
+    <div class="ticker-text">{{ announcement.text }}</div>
+  </div>
+</div>
+{% endif %}
+
+</main>
+
+<footer>
+    PETANQUE CHAMPIONSHIP
+    <small>OFFICIAL TOURNAMENT WEBSITE</small>
+</footer>
+
+<script src="{% static 'js/bracket.js' %}"></script>
+<script>
+document.querySelectorAll('.team-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const detail = btn.nextElementSibling;
+        const arrow = btn.querySelector('.arrow');
+        const isOpen = detail.style.maxHeight && detail.style.maxHeight !== '0px';
+
+        // ปิดทุกอันก่อน (ถ้าอยากให้เปิดได้หลายอันพร้อมกัน ให้ลบบรรทัดนี้ออก)
+        document.querySelectorAll('.team-detail').forEach(d => {
+            d.style.maxHeight = '0px';
+            d.style.borderTopColor = 'transparent';
+        });
+        document.querySelectorAll('.arrow').forEach(a => a.style.transform = 'rotate(0deg)');
+
+        if (!isOpen) {
+            // เปิดอันที่กด: วัดความสูงจริงแล้วสไลด์ลง
+            detail.style.maxHeight = detail.scrollHeight + 'px';
+            detail.style.borderTopColor = '#2A3A2A';
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
