@@ -9,6 +9,7 @@ body {
     /* เปลี่ยนจากเทาอ่อน -> เขียวดำแบบในรูป */
     background: #070B07;
     color: #F5F0E6;
+    
 }
 
 /* NAVBAR */
@@ -44,7 +45,7 @@ body {
 .sub-title {
     color: #C9A86A;
     letter-spacing: 3px;
-    font-size: 12px;
+    /* font-size: 12px; */
 }
 .page-header h1 {
     font-weight: 700;
