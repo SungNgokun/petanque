@@ -22,7 +22,7 @@ def admin_manage(request):
     status_filter = request.GET.get('status', '')
     teams = Registration.objects.select_related('payment').all()
 
-    # 3. นับยอดแต่ละสถานะ - ตรงนี้แหละที่หายไปรอบที่แล้ว
+    # 3. นับยอดแต่ละสถานะ
     counts = Registration.objects.values('status').annotate(c=Count('id'))
     count_map = {c['status']: c['c'] for c in counts}
     stats = {
@@ -68,6 +68,23 @@ def admin_action(request, pk):
     elif action == 'reject_team':
         team.delete()
         return redirect('admin_manage')
+
+    # --- ใหม่: Dropdown เปลี่ยนสถานะ ---
+    elif action == 'change_status':
+        new_status = request.POST.get('new_status')
+        if new_status in ['PENDING', 'APPROVED', 'SLIP_SUBMITTED', 'COMPLETED']:
+            team.status = new_status
+            team.save()
+            # ซิงค์กับ Payment ให้ตรงกันด้วย
+            if hasattr(team, 'payment') and team.payment:
+                if new_status == 'COMPLETED':
+                    team.payment.status = 'VERIFIED'
+                    team.payment.verified_at = timezone.now()
+                    team.payment.save()
+                elif new_status == 'APPROVED' and team.payment.status == 'VERIFIED':
+                    # ถ้าดึงกลับจาก COMPLETED -> ให้กลับเป็นรอตรวจสลิป / รอจ่าย
+                    team.payment.status = 'PENDING'
+                    team.payment.save()
 
     elif action == 'verify_payment':
         if team.status == 'SLIP_SUBMITTED':

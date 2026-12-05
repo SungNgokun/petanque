@@ -412,3 +412,96 @@ label.label-thin{
   color: rgba(110, 126, 110, 0.38) !important;
   font-weight: 400 !important;
 }
+
+/* ===== ADMIN - MOBILE ===== */
+.admin-wrap{
+  max-width:1100px;
+  margin:20px auto;
+  padding:0 14px;
+}
+.admin-card{
+  background:#131F15;
+  border:1px solid #2A3A2A;
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+}
+.admin-table-wrap{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  border-radius:10px;
+  border:1px solid #2A3A2A;
+}
+.admin-table-wrap table{
+  min-width:640px;
+  width:100%;
+  margin:0;
+  color:#F5F0E6;
+  font-size:14px;
+}
+.admin-table-wrap th{
+  background:#1A2415;
+  color:#C9A86A;
+  white-space:nowrap;
+  padding:10px;
+}
+.admin-table-wrap td{
+  padding:10px;
+  border-top:1px solid #1E2A1E;
+  vertical-align:middle;
+}
+.btn-small{
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  border:none;
+  white-space:nowrap;
+}
+.btn-approve{ background:#C9A86A; color:#070B07; }
+.btn-reject{ background:#2A3A2A; color:#fff; }
+
+/* มือถือ: เปลี่ยนตารางเป็น Card */
+@media (max-width: 768px){
+  .admin-wrap{ padding:0 10px; }
+  .admin-card{ padding:12px; }
+  .admin-table-wrap{ border:none; overflow:visible; }
+  .admin-table-wrap table,
+  .admin-table-wrap tbody,
+  .admin-table-wrap tr,
+  .admin-table-wrap td{
+    display:block;
+    width:100%;
+    min-width:0;
+  }
+  .admin-table-wrap thead{ display:none; }
+  .admin-table-wrap tr{
+    background:#131F15;
+    border:1px solid #2A3A2A;
+    border-radius:12px;
+    margin-bottom:12px;
+    padding:10px;
+  }
+  .admin-table-wrap td{
+    border:none;
+    padding:6px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    text-align:right;
+  }
+  .admin-table-wrap td::before{
+    content: attr(data-label);
+    color:#8A9A8A;
+    font-size:12px;
+    text-align:left;
+    flex-shrink:0;
+  }
+  .admin-table-wrap td:last-child{
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .admin-table-wrap td:last-child::before{ display:none; }
+}

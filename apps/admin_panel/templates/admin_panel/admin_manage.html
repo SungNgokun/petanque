@@ -6,43 +6,82 @@
 <title>จัดการทีม | Admin</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-  body{ background:#070B07; color:#F5F0E6; font-family:'Sarabun',sans-serif; }
-  .wrap{ max-width:920px; margin:30px auto; padding:0 12px; }
-  .card{ background:#131F15; border:1px solid #2A3A2A; border-radius:14px; padding:20px; }
-  .stat{ background:#070B07; border:1px solid #2A3A2A; border-radius:10px; padding:12px; text-align:center; flex:1; }
-  .stat b{ font-size:22px; display:block; }
-  .stat span{ font-size:12px; color:#8A9A8A; }
-  .detail{ display:none; background:#070B07; border-radius:8px; padding:10px 12px; margin-top:8px; font-size:13px; color:#A8B8A8; line-height:1.9; }
+  body{ background:#070B07; color:#F5F0E6; font-family:'Sarabun',sans-serif; font-size:13px; padding-bottom:12px; }
+  .wrap{ max-width:720px; margin:14px auto; padding:0 10px; }
+  .card{ background:#131F15; border:1px solid #2A3A2A; border-radius:10px; padding:12px; }
+  h2{ font-size:17px; margin:0; }
+  .stats{ display:flex; gap:6px; margin:10px 0; }
+  .stat{ background:#070B07; border:1px solid #2A3A2A; border-radius:8px; padding:7px 4px; text-align:center; flex:1; min-width:0; }
+  .stat b{ font-size:15px; display:block; line-height:1.2; }
+  .stat span{ font-size:10px; color:#8A9A8A; }
+  .search-form{ display:flex; gap:6px; margin-bottom:10px; }
+  .search-form .form-control, .search-form .form-select{ background:#070B07; color:#fff; border-color:#2A3A2A; font-size:12px; padding:6px 8px; height:32px; }
+  .search-form .form-select{ max-width:130px; }
+  .search-form .btn-gold{ padding:0 14px; height:32px; }
+  .btn-gold{ background:#C9A86A; color:#070B07; font-weight:700; border:none; padding:4px 12px; border-radius:999px; font-size:11px; white-space:nowrap; }
+
+  /* แถวทีม */
+  .team-row{ border-bottom:1px solid #1E2A1E; padding:8px 6px; }
+  .team-row:last-child{ border-bottom:none; }
+  .team-top{ display:flex; align-items:flex-start; gap:8px; }
+  .team-info{ flex:1; min-width:0; }
+  /* ชื่อทีม - ไม่ตัดแล้ว ขึ้น 2 บรรทัดได้ */
+  .team-name-btn{ background:none; border:none; padding:0; text-align:left; width:100%; cursor:pointer; }
+  .team-name{ font-weight:700; font-size:14px; color:#FFFFFF; line-height:1.35; word-break:break-word; white-space:normal; display:block; }
+  .team-name .num{ color:#C9A86A; }
+  .team-name .arrow{ color:#C9A86A; font-size:9px; margin-left:4px; }
+  .team-sub{ font-size:11px; color:#A8B8A8; margin-top:1px; white-space:normal; word-break:break-word; line-height:1.4; }
+  /* Dropdown สถานะ - เล็ก */
+  .status-select{ background:#0A120A; color:#E8C87E; border:1px solid #2A3A2A; border-radius:999px; font-size:10px; font-weight:600; padding:4px 6px; width:86px; cursor:pointer; flex-shrink:0; margin-top:2px; }
+  .status-select:focus{ outline:none; border-color:#C9A86A; }
+  .status-select option{ background:#131F15; color:#F5F0E6; font-size:12px; }
+  .status-select option.del{ color:#FF8A8A; }
+  /* รายละเอียดที่ซ่อนอยู่ */
+  .detail{ display:none; background:#070B07; border:1px solid #2A3A2A; border-radius:8px; padding:9px 10px; margin-top:8px; font-size:12px; color:#A8B8A8; line-height:1.8; word-break:break-word; }
   .detail.open{ display:block; }
-  .btn-gold{ background:#C9A86A; color:#070B07; font-weight:700; border:none; padding:6px 12px; border-radius:999px; font-size:12px; }
-  .btn-green{ background:#7ED492; color:#070B07; font-weight:700; border:none; padding:6px 12px; border-radius:999px; font-size:12px; }
-  .btn-red{ background:transparent; color:#FF8A8A; border:1px solid #FF8A8A; padding:6px 12px; border-radius:999px; font-size:12px; }
-  .btn-gray{ background:transparent; color:#A8B8A8; border:1px solid #2A3A2A; padding:6px 12px; border-radius:999px; font-size:12px; }
-  .check{ width:18px; height:18px; accent-color:#C9A86A; cursor:pointer; }
-  table{ width:100%; } th{ color:#C9A86A; font-size:13px; padding:10px; border-bottom:1px solid #2A3A2A; text-align:left; }
-  td{ padding:12px 10px; border-bottom:1px solid #1E2A1E; vertical-align:top; font-size:14px; }
-  a.filter{ color:#A8B8A8; text-decoration:none; }
-  a.filter.active{ color:#E8C87E; font-weight:700; }
+  .detail b{ color:#fff; font-weight:600; }
+  .detail .row-line{ display:flex; gap:6px; }
+  .detail .row-line span:first-child{ color:#8A9A8A; flex-shrink:0; min-width:72px; }
+  .announce-form{ display:flex; gap:6px; }
+  .announce-form .form-control{ background:#070B07; color:#fff; border-color:#2A3A2A; font-size:12px; padding:6px 8px; height:32px; }
+  .announce-form .btn-gold{ height:32px; padding:0 14px; }
+
+  @media (max-width: 768px){
+    .wrap{ margin:10px auto; padding:0 8px; }
+    .card{ padding:10px; }
+    .stats{ gap:4px; margin:8px 0; }
+    .stat{ padding:6px 2px; }
+    .stat b{ font-size:13px; }
+    .stat span{ font-size:9px; }
+    .search-form{ flex-wrap:wrap; }
+    .search-form .form-control{ flex:1 1 100%; }
+    .search-form .form-select{ flex:1; max-width:none; }
+    .search-form .btn-gold{ flex:1; }
+    .team-row{ padding:9px 2px; }
+    .team-name{ font-size:13.5px; }
+    .team-sub{ font-size:10.5px; }
+    .status-select{ width:82px; font-size:10px; padding:4px 5px; }
+    .announce-form{ flex-direction:column; }
+    .announce-form .btn-gold{ width:100%; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h2 style="color:#E8C87E;">🛠️ จัดการทีมแข่งขัน</h2>
+  <h2 style="color:#E8C87E;">🛠 จัดการทีม</h2>
 
-  <!-- ยอดสรุป -->
-  <div style="display:flex; gap:10px; margin:16px 0;">
+  <div class="stats">
     <div class="stat"><b>{{ stats.total }}</b><span>ทั้งหมด</span></div>
     <div class="stat"><b style="color:#E8C87E;">{{ stats.pending }}</b><span>รออนุมัติ</span></div>
-    <div class="stat"><b style="color:#FF9E7A;">{{ stats.approved }}</b><span>รอจ่ายค่าสมัคร</span></div>
-    <div class="stat"><b style="color:#7EC8FF;">{{ stats.slip }}</b><span>รอตรวจสลิป</span></div>
+    <div class="stat"><b style="color:#FF9E7A;">{{ stats.approved }}</b><span>รอจ่าย</span></div>
+    <div class="stat"><b style="color:#7EC8FF;">{{ stats.slip }}</b><span>ตรวจสลิป</span></div>
     <div class="stat"><b style="color:#7ED492;">{{ stats.completed }}</b><span>รอจับสลาก</span></div>
   </div>
 
   <div class="card">
-    <!-- ค้นหา + กรอง -->
-    <form method="get" style="display:flex; gap:8px; margin-bottom:16px;">
-      <input name="q" value="{{ q }}" class="form-control" placeholder="ค้นหา ชื่อทีม / นักกีฬา / เบอร์โทร" style="background:#070B07; color:#fff; border-color:#2A3A2A;">
-      <select name="status" class="form-select" style="max-width:180px; background:#070B07; color:#fff; border-color:#2A3A2A;">
+    <form method="get" class="search-form">
+      <input name="q" value="{{ q }}" class="form-control" placeholder="ค้นหา ชื่อทีม / นักกีฬา / เบอร์">
+      <select name="status" class="form-select">
         <option value="">ทุกสถานะ</option>
         <option value="PENDING" {% if status_filter == 'PENDING' %}selected{% endif %}>รออนุมัติ</option>
         <option value="APPROVED" {% if status_filter == 'APPROVED' %}selected{% endif %}>รอจ่ายค่าสมัคร</option>
@@ -50,85 +89,92 @@
         <option value="COMPLETED" {% if status_filter == 'COMPLETED' %}selected{% endif %}>รอจับสลาก</option>
       </select>
       <button class="btn-gold">ค้นหา</button>
-      {% if q or status_filter %}<a href="{% url 'admin_manage' %}" class="btn-gray" style="text-decoration:none; display:flex; align-items:center;">ล้าง</a>{% endif %}
+      {% if q or status_filter %}<a href="{% url 'admin_manage' %}" class="btn-gold" style="background:transparent; color:#A8B8A8; border:1px solid #2A3A2A; text-decoration:none; display:flex; align-items:center; justify-content:center;">ล้าง</a>{% endif %}
     </form>
 
-    <!-- ฟอร์มอนุมัติหมู่ -->
-    <form method="post" action="{% url 'admin_bulk_action' %}">
+    {% for team in teams %}
+      <div class="team-row">
+        <div class="team-top">
+          <div class="team-info">
+            <!-- กดชื่อทีม = ดูข้อมูลครบ -->
+            <button type="button" class="team-name-btn" onclick="toggleDetail('d-{{ team.id }}', this)">
+              <span class="team-name"><span class="num">{{ forloop.counter }}.</span> {{ team.team_name }} <span class="arrow">▼</span></span>
+              <div class="team-sub">{{ team.player1 }} & {{ team.player2 }} • {{ team.phone }}</div>
+            </button>
+          </div>
+
+          <select class="status-select" onchange="handleRowAction({{ team.id }}, this, '{{ team.team_name|escapejs }}')" style="color:{{ team.status_color }};">
+            <option value="PENDING" {% if team.status == 'PENDING' %}selected{% endif %}>• รออนุมัติ</option>
+            <option value="APPROVED" {% if team.status == 'APPROVED' %}selected{% endif %}>• รอจ่าย</option>
+            <option value="SLIP_SUBMITTED" {% if team.status == 'SLIP_SUBMITTED' %}selected{% endif %}>• ตรวจสลิป</option>
+            <option value="COMPLETED" {% if team.status == 'COMPLETED' %}selected{% endif %}>• รอจับสลาก</option>
+            <option value="__DELETE__" class="del">🗑 ลบทีม</option>
+          </select>
+        </div>
+
+        <!-- ข้อมูลครบเมื่อกดชื่อ -->
+        <div id="d-{{ team.id }}" class="detail">
+          <div class="row-line"><span>ชื่อทีม</span><b>{{ team.team_name }}</b></div>
+          <div class="row-line"><span>นักกีฬา 1</span><b>{{ team.player1 }}</b></div>
+          <div class="row-line"><span>นักกีฬา 2</span><b>{{ team.player2 }}</b></div>
+          <div class="row-line"><span>เบอร์โทร</span><b>{{ team.phone }}</b></div>
+          <div class="row-line"><span>สมัครเมื่อ</span>{{ team.created_at|date:"d M Y H:i" }}</div>
+          <div class="row-line"><span>สถานะ</span><b style="color:{{ team.status_color }};">{{ team.status_thai }}</b></div>
+          <div class="row-line"><span>สลิป</span>{% if team.payment and team.payment.slip %}<a href="{{ team.payment.slip.url }}" target="_blank" style="color:#C9A86A;">เปิดดูสลิป ({{ team.payment.get_status_display }})</a>{% else %}ยังไม่ส่ง{% endif %}</div>
+        </div>
+      </div>
+    {% empty %}
+      <p style="text-align:center; color:#8A9A8A; font-size:12px; margin:10px 0;">ไม่พบทีมตามที่ค้นหา</p>
+    {% endfor %}
+  </div>
+
+  <div class="card" style="margin-top:10px; padding:10px 12px;">
+    <h4 style="color:#E8C87E; font-size:13px; margin:0 0 8px;">📢 ประกาศวิ่งด้านล่าง</h4>
+    <form method="post">
       {% csrf_token %}
-      <table>
-        <thead><tr>
-          <th style="width:30px;"><input type="checkbox" id="check-all" class="check"></th>
-          <th>ชื่อทีม</th><th>สถานะ</th><th style="text-align:right;">จัดการ</th>
-        </tr></thead>
-        <tbody>
-        {% for team in teams %}
-          <tr>
-            <td><input type="checkbox" name="team_ids" value="{{ team.id }}" class="check row-check"></td>
-            <td>
-              <button type="button" onclick="document.getElementById('d-{{ team.id }}').classList.toggle('open')" style="background:none; border:none; color:#F5F0E6; font-weight:600; cursor:pointer; padding:0; text-align:left;">
-                {{ forloop.counter }}. {{ team.team_name }} <span style="color:#C9A86A; font-size:11px;">▼ ดูรายชื่อ</span>
-              </button>
-              <div id="d-{{ team.id }}" class="detail">
-                👤 นักกีฬาคนที่ 1: <b style="color:#fff;">{{ team.player1 }}</b><br>
-                👤 นักกีฬาคนที่ 2: <b style="color:#fff;">{{ team.player2 }}</b><br>
-                📞 เบอร์ติดต่อ: <b style="color:#fff;">{{ team.phone }}</b><br>
-                📅 สมัครเมื่อ: {{ team.created_at|date:"d M Y H:i" }}<br>
-                {% if team.payment and team.payment.slip %}
-                  🧾 สลิป: <a href="{{ team.payment.slip.url }}" target="_blank" style="color:#C9A86A;">เปิดดูสลิป</a> ({{ team.payment.get_status_display }})
-                {% else %}🧾 สลิป: ยังไม่ส่ง{% endif %}
-              </div>
-            </td>
-            <td><span style="color:{{ team.status_color }};">• {{ team.status_thai }}</span></td>
-            <td style="text-align:right; white-space:nowrap;">
-              {% if team.status == 'PENDING' %}
-                <button type="button" class="btn-gold" onclick="singleAction({{ team.id }}, 'approve')">✓ อนุมัติ</button>
-                <button type="button" class="btn-red" onclick="if(confirm('ลบทีม {{ team.team_name }}?')) singleAction({{ team.id }}, 'reject_team')">ลบ</button>
-              {% elif team.status == 'APPROVED' %}
-                <span class="btn-gray">รอทีมส่งสลิป</span>
-              {% elif team.status == 'SLIP_SUBMITTED' %}
-                <button type="button" class="btn-green" onclick="singleAction({{ team.id }}, 'verify_payment')">✓ เงินเข้าแล้ว</button>
-                <button type="button" class="btn-red" onclick="singleAction({{ team.id }}, 'reject_slip')">สลิปไม่ผ่าน</button>
-              {% elif team.status == 'COMPLETED' %}
-                <span class="btn-green">✓ รอจับสลาก</span>
-              {% endif %}
-            </td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="4" style="text-align:center; color:#8A9A8A;">ไม่พบทีมตามที่ค้นหา</td></tr>
-        {% endfor %}
-        </tbody>
-      </table>
+      <div class="announce-form">
+        <input name="announcement_text" class="form-control" maxlength="300" value="{{ announcement.text|default:'ยินดีต้อนรับสู่การแข่งขันเปตอง' }}" placeholder="เช่น วันนี้แข่งขันรอบ 16 ทีม เริ่ม 09:00 น.">
+        <button class="btn-gold">บันทึก</button>
+      </div>
+      <label style="font-size:11.5px; color:#A8B8A8; margin-top:7px; display:block; cursor:pointer;">
+        <input type="checkbox" name="is_active" style="width:14px; height:14px; accent-color:#C9A86A;" {% if announcement.is_active|default:True %}checked{% endif %}> แสดงข้อความวิ่งด้านล่าง
+      </label>
     </form>
   </div>
-  <p style="text-align:center; margin-top:16px;"><a href="{% url 'bracket' %}" style="color:#C9A86A;">← กลับหน้าตารางแข่ง</a></p>
-</div>
-<!-- ช่องกรอกข้อความประกาศวิ่งด้านล่าง -->
-<div class="card" style="margin-bottom:16px;">
-  <h4 style="color:#E8C87E; font-size:16px;">📢 ข้อความประกาศวิ่งด้านล่าง</h4>
-  <form method="post">
-    {% csrf_token %}
-    <div style="display:flex; gap:8px;">
-      <input name="announcement_text" class="form-control" maxlength="300"
-             value="{{ announcement.text|default:'ยินดีต้อนรับสู่การแข่งขันเปตอง' }}"
-             placeholder="เช่น วันนี้แข่งขันรอบ 16 ทีม เริ่ม 09:00 น. ที่สนาม..."
-             style="background:#070B07; color:#fff; border-color:#2A3A2A;">
-      <button class="btn-gold" style="white-space:nowrap;">บันทึกข้อความ</button>
-    </div>
-    <label style="font-size:13px; color:#A8B8A8; margin-top:8px; display:block; cursor:pointer;">
-      <input type="checkbox" name="is_active" class="check" {% if announcement.is_active|default:True %}checked{% endif %}> แสดงข้อความวิ่งด้านล่างในหน้าหลัก
-    </label>
-  </form>
+
+  <p style="text-align:center; margin-top:12px; font-size:12px;"><a href="{% url 'bracket' %}" style="color:#C9A86A;">← กลับหน้าตารางแข่ง</a></p>
 </div>
 <script>
-document.getElementById('check-all')?.addEventListener('change', e => {
-  document.querySelectorAll('.row-check').forEach(c => c.checked = e.target.checked);
-});
+function toggleDetail(id, btn){
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const arrow = btn.querySelector('.arrow');
+  if(arrow) arrow.textContent = el.classList.contains('open') ? '▲' : '▼';
+}
 function singleAction(id, action){
   const f = document.createElement('form');
   f.method='POST'; f.action=`/manage/${id}/action/`;
   f.innerHTML=`{% csrf_token %}<input type="hidden" name="action" value="${action}">`;
   document.body.appendChild(f); f.submit();
 }
+function handleRowAction(id, selectEl, teamName){
+  const val = selectEl.value;
+  if(val === '__DELETE__'){
+    if(confirm('ลบทีม ' + teamName + ' ?')){
+      singleAction(id, 'reject_team');
+    } else {
+      selectEl.selectedIndex = selectEl.dataset.prev || 0;
+    }
+    return;
+  }
+  const f = document.createElement('form');
+  f.method='POST'; f.action=`/manage/${id}/action/`;
+  f.innerHTML=`{% csrf_token %}<input type="hidden" name="action" value="change_status"><input type="hidden" name="new_status" value="${val}">`;
+  document.body.appendChild(f); f.submit();
+}
+document.querySelectorAll('.status-select').forEach(s => {
+  s.dataset.prev = s.selectedIndex;
+  s.addEventListener('focus', () => { s.dataset.prev = s.selectedIndex; });
+});
 </script>
 </body></html>
